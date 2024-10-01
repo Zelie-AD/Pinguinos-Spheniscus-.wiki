@@ -1,4 +1,4 @@
-Welcome to the Pinguinos-Spheniscus- wiki!
+
 Aqui se pueden encontrar los códigos de los graficos hechos en R:
 
 # **PCA (Principal Component Analysis)**
@@ -9,7 +9,9 @@ library(stringr)
 ## Eigenvalues
 ### Carga de los datos de eigenvalues: 
 Vec <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenvec")
+
 Val <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenval")
+
 Val$PC <- c(1:10)  #en el código anterior eran 20 filas, ahora son 10
 colnames(Val) <- c("percent","PC")
 print(Val)

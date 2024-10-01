@@ -7,19 +7,19 @@ library(ggplot2)
 library(stringr)
 
 ## Eigenvalues
-### Carga de los datos de eigenvalues: 
-Val <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenval")
-
-Val$PC <- c(1:10)  #en el código anterior eran 20 filas, ahora son 10
-
-colnames(Val) <- c("percent","PC") #renombrar las columnas PC=Principal Component y percent su porcentaje de contribución en los datos
-
-### Graficamos  los eigenvalues en Barplot o Histogramas 
-ggplot(Val[1:5,], aes(x=Val[1:5,]$PC, y=Val[1:5,]$percent), xlab = "PC") +
-  geom_bar(stat = "identity", width = 0.5) +
-  labs(y= "% variance", x = "PC")+
-  lims(y=c(0,10)) +
-  scale_y_continuous(breaks = c(0,2,4,6,8,10))
+>### Carga de los datos de eigenvalues: 
+>Val <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenval")
+>
+>Val$PC <- c(1:10)  #en el código anterior eran 20 filas, ahora son 10
+>
+>colnames(Val) <- c("percent","PC") #renombrar las columnas PC=Principal Component y percent su porcentaje de contribución en los datos
+>
+>### Graficamos  los eigenvalues en Barplot o Histogramas 
+>ggplot(Val[1:5,], aes(x=Val[1:5,]$PC, y=Val[1:5,]$percent), xlab = "PC") +
+>  geom_bar(stat = "identity", width = 0.5) +
+>  labs(y= "% variance", x = "PC")+
+>  lims(y=c(0,10)) +
+>  scale_y_continuous(breaks = c(0,2,4,6,8,10))
 
 
 ## Eigenvectors

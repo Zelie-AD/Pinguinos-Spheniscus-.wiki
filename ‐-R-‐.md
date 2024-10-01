@@ -1,5 +1,4 @@
-
-Aqui se pueden encontrar los códigos de los graficos hechos en R:
+Aquí se pueden encontrar los códigos de los graficos hechos en R:
 
 # **PCA (Principal Component Analysis)**
 ## Carga de las librerías y dependencia para la visualización

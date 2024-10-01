@@ -29,9 +29,7 @@ ggplot(Val[1:5,], aes(x=Val[1:5,]$PC, y=Val[1:5,]$percent), xlab = "PC") +
 ### Cargar los datos de eigenvectors y cambiar ubicación
 ```{r}
 Vec <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenvec")  
-
 Vec <- Vec[,(1:5), drop=FALSE] #guardar los 5 primeros vectores
-
 colnames(Vec)<-c("ID","Species","PCA1","PCA2","PCA3") #renombrar las columnas
 ```
 

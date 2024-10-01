@@ -8,12 +8,14 @@ Aqui se pueden encontrar los códigos de los graficos hechos en R:
 
 ## Eigenvalues
 ### Carga de los datos de eigenvalues: 
->Val <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenval")
->
->Val$PC <- c(1:10)  #en el código anterior eran 20 filas, ahora son 10
->
->colnames(Val) <- c("percent","PC") #renombrar las columnas PC=Principal Component y percent su porcentaje de contribución en los datos
->
+```{r}
+Val <- read.table("C:\\UC\\2024_2\\Genómica de la Conservación\\Penguin2-LD-0.1.eigenval")
+
+Val$PC <- c(1:10)  #en el código anterior eran 20 filas, ahora son 10
+
+colnames(Val) <- c("percent","PC") #renombrar las columnas PC=Principal Component y percent su porcentaje de contribución en los datos
+```
+
 ### Graficamos  los eigenvalues en Barplot o Histogramas 
 >ggplot(Val[1:5,], aes(x=Val[1:5,]$PC, y=Val[1:5,]$percent), xlab = "PC") +
 >  geom_bar(stat = "identity", width = 0.5) +
@@ -32,13 +34,13 @@ colnames(Vec)<-c("ID","Species","PCA1","PCA2","PCA3") #renombrar las columnas
 
 ## Representación grafica 
 ### Graficamos los Componentes 1 y 2, es decir los ejes PC1 y PC2
-'p1 <- ggplot (Vec, aes(x= PCA1, y= PCA2, color = Species))+  
+p1 <- ggplot (Vec, aes(x= PCA1, y= PCA2, color = Species))+  
   geom_point(size=4)+  
   theme_classic()+  
   labs(x="PC1 (4.44%)", y="PC2 (2.84%)") +  
   theme(axis.title.x = element_text(face="bold", vjust=0, size=rel(1.5))) +  
   theme(axis.title.y = element_text(face="bold", vjust=1.5, size=rel(1.5)))+  
-  theme(panel.border = element_rect(colour="black", fill=NA, size=1))'  
+  theme(panel.border = element_rect(colour="black", fill=NA, size=1)) 
 
 p2 <- p1 + scale_colour_gradient(low = c("#CA3F3F","#64AD3F","#E8B547")) #creación de un gradiente de color para representar las especies
 
